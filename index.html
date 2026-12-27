@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dominion Creations — Custom Made Attire</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#a84a42',
+              dark: '#883932',
+              light: '#f7efee',
+            },
+            matte: '#111111',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #fafafa; color: #111111; }
+    .font-serif { font-family: 'Cormorant Garamond', serif; }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .glass-btn {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .glass-wa {
+      background: rgba(250, 248, 248, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid #a84a42;
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.10);
+    }
+    .glass-wa:hover {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: #883932;
+      box-shadow: 0 12px 28px rgba(168, 74, 66, 0.18);
+    }
+    .glass-wa-icon {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #15803d;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ==============================
+       CINEMATIC ON-LOAD & SCROLL ANIMATIONS
+       ============================== */
+    @keyframes kenBurns {
+      0% { transform: scale(1.0) translate(0%, 0%); }
+      50% { transform: scale(1.10) translate(-1.2%, -0.8%); }
+      100% { transform: scale(1.0) translate(0%, 0%); }
+    }
+    .animate-ken-burns {
+      animation: kenBurns 22s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-nav-in {
+      animation: fadeDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-stagger-1 {
+      opacity: 0;
+      animation: fadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+    .hero-stagger-2 {
+      opacity: 0;
+      animation: fadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+    }
+    .hero-stagger-3 {
+      opacity: 0;
+      animation: fadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c4c4c4; border-radius: 3px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand selection:text-white">
+
+  <!-- STICKY FROSTED NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav animate-nav-in">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="font-serif text-xl tracking-[0.16em] uppercase text-matte hover:text-brand transition">
+        Dominion Creations
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-[0.18em] uppercase text-neutral-600">
+        <a href="#runway" class="hover:text-brand transition">Runway</a>
+        <a href="#collection" class="hover:text-brand transition">Collection</a>
+        <a href="#process" class="hover:text-brand transition">How It Works</a>
+        <a href="#contact" class="hover:text-brand transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleBag()" class="relative flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-300/80 bg-white/70 hover:border-brand hover:text-brand transition text-xs tracking-widest uppercase">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="bagCount" class="ml-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand text-white text-[10px] font-medium">0</span>
+        </button>
+
+        <!-- Mobile Menu Button (3 lines) -->
+        <button onclick="toggleMobileMenu()"
+                aria-label="Open menu"
+                class="md:hidden w-10 h-10 rounded-full border border-neutral-300/80 bg-white/70 hover:border-brand hover:text-brand transition flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SIDE MENU DRAWER -->
+  <div id="mobileMenuOverlay" onclick="toggleMobileMenu()" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden md:hidden"></div>
+  <aside id="mobileMenuDrawer" class="fixed top-0 right-0 z-50 h-full w-72 max-w-[82vw] bg-white/95 backdrop-blur-xl border-l border-neutral-200/80 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col md:hidden">
+    <div class="p-6 border-b border-neutral-200/80 flex items-center justify-between">
+      <span class="font-serif text-xl tracking-[0.12em] uppercase text-matte">Menu</span>
+      <button onclick="toggleMobileMenu()" aria-label="Close menu" class="p-2 text-neutral-500 hover:text-matte transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="p-6 flex flex-col gap-1 text-xs tracking-[0.22em] uppercase text-neutral-700">
+      <a href="#runway" onclick="toggleMobileMenu()" class="py-3.5 border-b border-neutral-100 hover:text-brand transition">Runway</a>
+      <a href="#collection" onclick="toggleMobileMenu()" class="py-3.5 border-b border-neutral-100 hover:text-brand transition">Collection</a>
+      <a href="#process" onclick="toggleMobileMenu()" class="py-3.5 border-b border-neutral-100 hover:text-brand transition">How It Works</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="py-3.5 hover:text-brand transition">Contact</a>
+    </nav>
+  </aside>
+
+  <!-- FULL-BLEED RUNWAY HERO -->
+  <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-matte">
+    <img src="images/hero-runway.jpeg"
+         alt="Dominion Creations Runway Showcase"
+         onerror="this.onerror=null;this.src='images/1.jpeg';"
+         class="absolute inset-0 w-full h-full object-cover object-center animate-ken-burns" />
+    <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/80"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center pt-16">
+      <img src="images/logo.png"
+           alt="Dominion Creations"
+           class="h-24 sm:h-28 mx-auto mb-6 brightness-0 invert drop-shadow-2xl opacity-95 hero-stagger-1" />
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-normal text-white leading-[1.08] mb-10 hero-stagger-2">
+        Timeless pieces,<br />made from scratch.
+      </h1>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 hero-stagger-3">
+        <a href="#collection"
+           class="w-full sm:w-auto px-9 py-3.5 bg-brand hover:bg-brand-dark text-white text-xs tracking-[0.2em] uppercase transition">
+          Explore Collection
+        </a>
+        <a href="#process"
+           class="w-full sm:w-auto px-9 py-3.5 glass-btn hover:bg-white hover:text-black text-white text-xs tracking-[0.2em] uppercase transition">
+          Custom Order Guide
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL-WIDTH AUTO-SLIDING + SWIPEABLE RUNWAY SHOWCASE -->
+  <section id="runway" class="bg-matte text-white py-16 sm:py-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 mb-8 flex items-end justify-between gap-4 reveal">
+      <div>
+        <p class="text-[11px] tracking-[0.28em] uppercase text-brand mb-2">On The Runway</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-white">Signature Looks</h2>
+      </div>
+      <div class="hidden sm:flex items-center gap-2">
+        <button onclick="moveRunway(-1)" aria-label="Previous look"
+                class="w-10 h-10 rounded-full border border-white/25 hover:border-white hover:bg-white hover:text-matte transition flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button onclick="moveRunway(1)" aria-label="Next look"
+                class="w-10 h-10 rounded-full border border-white/25 hover:border-white hover:bg-white hover:text-matte transition flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="runwayTrack"
+         class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar w-full">
+    </div>
+
+    <div id="runwayDots" class="flex items-center justify-center gap-2 mt-7"></div>
+  </section>
+
+  <!-- COLLECTION SECTION -->
+  <section id="collection" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-12 reveal">
+      <div>
+        <p class="text-[11px] tracking-[0.28em] uppercase text-brand mb-1.5">The Atelier</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-matte">Featured Collection</h2>
+      </div>
+
+      <div id="filterBar" class="flex flex-wrap gap-2">
+        <button data-cat="All" class="filter-btn active px-3.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs tracking-widest uppercase border border-matte bg-matte text-white transition">All</button>
+        <button data-cat="Dresses" class="filter-btn px-3.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs tracking-widest uppercase border border-neutral-300 text-neutral-600 hover:border-matte hover:text-matte transition">Dresses</button>
+        <button data-cat="Graduation Outfit" class="filter-btn px-3.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs tracking-widest uppercase border border-neutral-300 text-neutral-600 hover:border-matte hover:text-matte transition">Graduation Outfit</button>
+        <button data-cat="Sets & Jumpsuits" class="filter-btn px-3.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs tracking-widest uppercase border border-neutral-300 text-neutral-600 hover:border-matte hover:text-matte transition">Sets & Jumpsuits</button>
+      </div>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS SECTION -->
+  <section id="process" class="bg-matte text-white py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-[11px] tracking-[0.3em] uppercase text-brand mb-3">Bespoke Ordering</p>
+        <h2 class="font-serif text-4xl sm:text-5xl mb-4">How Custom Orders Work</h2>
+        <p class="text-sm text-neutral-400 font-light">Every piece is cut and sewn to order. No mass production—just a fit made for you.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-white/10 pt-12">
+        <div class="reveal" style="transition-delay: 80ms;">
+          <span class="font-serif text-3xl text-brand">01</span>
+          <h3 class="text-base tracking-wide uppercase mt-3 mb-2">Choose Your Design</h3>
+          <p class="text-sm text-neutral-400 font-light leading-relaxed">Browse the collection and add your favourite pieces to your bag.</p>
+        </div>
+        <div class="reveal" style="transition-delay: 180ms;">
+          <span class="font-serif text-3xl text-brand">02</span>
+          <h3 class="text-base tracking-wide uppercase mt-3 mb-2">Share Measurements</h3>
+          <p class="text-sm text-neutral-400 font-light leading-relaxed">Select a standard size or enter your custom bust, waist, hip, and height details right on the product page.</p>
+        </div>
+        <div class="reveal" style="transition-delay: 280ms;">
+          <span class="font-serif text-3xl text-brand">03</span>
+          <h3 class="text-base tracking-wide uppercase mt-3 mb-2">Confirm on WhatsApp</h3>
+          <p class="text-sm text-neutral-400 font-light leading-relaxed">Send your pre-filled order directly to our WhatsApp to finalize fabric colors, timeline, and deposit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-white border-t border-neutral-200 py-14 reveal">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex flex-col items-center md:items-start">
+        <a href="#" class="inline-flex items-center gap-3 mb-3 group">
+          <img src="images/logo.png" alt="Dominion Creations logo" class="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+          <span class="font-serif text-lg tracking-[0.14em] uppercase text-matte">Dominion Creations</span>
+        </a>
+        <p class="text-xs text-neutral-500">Handcrafted made-to-order attire. Designed from scratch.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs tracking-widest uppercase text-neutral-600">
+        <a href="#collection" class="hover:text-brand transition">Collection</a>
+        <a href="#process" class="hover:text-brand transition">How It Works</a>
+
+        <button onclick="openDirectWhatsApp()"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+                class="w-10 h-10 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 text-[#128C7E] hover:bg-[#25D366] hover:text-white transition flex items-center justify-center">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.461 3.484 1.336 5.008L2 22l5.148-1.352a9.92 9.92 0 004.883 1.25h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.168-2.922-7.051A9.905 9.905 0 0012.031 2zm5.82 14.129c-.242.68-1.402 1.301-1.957 1.383-.5.074-1.133.105-1.828-.117-.422-.133-.965-.312-1.66-.609-2.922-1.262-4.828-4.203-4.977-4.398-.148-.195-1.188-1.578-1.188-3.012 0-1.434.75-2.141 1.016-2.434.266-.293.578-.367.77-.367.191 0 .383.004.551.012.176.008.414-.066.648.496.242.578.82 2.004.891 2.148.07.145.117.313.02.508-.098.195-.148.316-.293.488-.145.172-.305.383-.434.516-.145.145-.297.301-.129.59.168.289.75 1.238 1.609 2.004 1.105.984 2.039 1.289 2.328 1.434.289.145.457.121.625-.074.168-.195.723-.844.918-1.133.195-.289.387-.242.652-.145.266.098 1.688.797 1.977.941.289.145.48.215.551.336.07.121.07.703-.172 1.383z" />
+          </svg>
+        </button>
+
+        <a href="https://www.instagram.com/dominion_creation?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram"
+           title="Instagram"
+           class="w-10 h-10 rounded-full border border-neutral-300 bg-neutral-50 text-matte hover:border-brand hover:bg-brand hover:text-white transition flex items-center justify-center">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.8A3.95 3.95 0 003.8 7.75v8.5a3.95 3.95 0 003.95 3.95h8.5a3.95 3.95 0 003.95-3.95v-8.5a3.95 3.95 0 00-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 110 2.3 1.15 1.15 0 010-2.3zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.8a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4z" />
+          </svg>
+        </a>
+      </div>
+
+      <p class="text-xs text-neutral-400">&copy; <span id="year"></span> Dominion Creations. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <button onclick="openDirectWhatsApp()"
+          aria-label="Chat on WhatsApp"
+          class="fixed bottom-6 right-6 z-40 glass-wa rounded-full p-2 sm:pr-5 flex items-center gap-3 transition duration-200 hover:scale-[1.02]">
+    <span class="glass-wa-icon w-9 h-9 rounded-full flex items-center justify-center shrink-0">
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.461 3.484 1.336 5.008L2 22l5.148-1.352a9.92 9.92 0 004.883 1.25h.004c5.516 0 9.969-4.453 9.969-9.969 0-2.664-1.039-5.168-2.922-7.051A9.905 9.905 0 0012.031 2zm0 1.8a8.165 8.165 0 018.169 8.169c0 4.504-3.665 8.169-8.169 8.169a8.13 8.13 0 01-3.953-1.023l-.283-.158-2.936.771.784-2.863-.175-.294a8.13 8.13 0 01-1.267-4.4c0-4.504 3.665-8.169 8.169-8.169zm-3.516 4.45c-.191 0-.496.071-.756.356-.26.285-.993.97-.993 2.366 0 1.396 1.016 2.745 1.158 2.935.142.19 1.964 3.144 4.85 4.283 2.4.946 2.888.758 3.409.71.521-.047 1.681-.687 1.918-1.351.236-.664.236-1.233.165-1.351-.071-.118-.26-.19-.544-.332-.284-.142-1.681-.83-1.941-.924-.26-.095-.449-.142-.639.142-.19.285-.734.924-.899 1.114-.166.19-.331.213-.615.071-.284-.142-1.2-.443-2.286-1.411-.845-.753-1.416-1.684-1.582-1.968-.165-.285-.017-.438.125-.58.128-.127.284-.332.426-.498.142-.166.189-.284.284-.474.095-.19.047-.356-.024-.498-.071-.142-.623-1.547-.876-2.108-.215-.483-.441-.498-.639-.506z"/>
+      </svg>
+    </span>
+    <span class="hidden sm:inline text-sm font-medium text-[#1e293b] tracking-tight">WhatsApp</span>
+  </button>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm">
+    <div class="relative bg-white w-full max-w-4xl max-h-[92vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 shadow-2xl">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-matte flex items-center justify-center hover:bg-matte hover:text-white transition shadow">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="bg-neutral-100 p-4 flex flex-col gap-3">
+        <div class="aspect-[3/4] w-full overflow-hidden bg-neutral-200">
+          <img id="modalMainImg" src="" alt="" onerror="this.onerror=null;this.src='images/hero-runway.jpeg';" class="w-full h-full object-cover object-top" />
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <p id="modalCat" class="text-[10px] tracking-[0.28em] uppercase text-brand mb-2"></p>
+          <h3 id="modalTitle" class="font-serif text-3xl text-matte mb-2"></h3>
+          <p id="modalPrice" class="text-lg font-medium text-neutral-800 mb-5"></p>
+          <p id="modalDesc" class="text-sm text-neutral-600 leading-relaxed mb-6"></p>
+
+          <div class="mb-5">
+            <label class="block text-[11px] tracking-widest uppercase text-neutral-500 mb-2">Select Size</label>
+            <select id="modalSize" onchange="toggleCustomFields()" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand bg-white">
+              <option value="Small (30-32)">Small (30–32)</option>
+              <option value="Medium (34-36)" selected>Medium (34–36)</option>
+              <option value="Large (38-40)">Large (38–40)</option>
+              <option value="XL (42-44)">XL (42–44)</option>
+              <option value="Custom">Custom Measurements</option>
+            </select>
+          </div>
+
+          <div id="customFields" class="hidden grid-cols-2 gap-3 mb-5 p-4 bg-brand-light border border-brand/20">
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-neutral-600 mb-1">Bust (cm)</label>
+              <input id="mBust" type="text" placeholder="e.g. 92" class="w-full border border-neutral-300 px-2.5 py-1.5 text-sm bg-white focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-neutral-600 mb-1">Waist (cm)</label>
+              <input id="mWaist" type="text" placeholder="e.g. 74" class="w-full border border-neutral-300 px-2.5 py-1.5 text-sm bg-white focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-neutral-600 mb-1">Hips (cm)</label>
+              <input id="mHips" type="text" placeholder="e.g. 102" class="w-full border border-neutral-300 px-2.5 py-1.5 text-sm bg-white focus:outline-none focus:border-brand" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-neutral-600 mb-1">Height (cm)</label>
+              <input id="mHeight" type="text" placeholder="e.g. 168" class="w-full border border-neutral-300 px-2.5 py-1.5 text-sm bg-white focus:outline-none focus:border-brand" />
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-[11px] tracking-widest uppercase text-neutral-500 mb-2">Color / Request Note (Optional)</label>
+            <input id="modalNote" type="text" placeholder="e.g. Keep original color or make in emerald" class="w-full border border-neutral-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand" />
+          </div>
+        </div>
+
+        <button onclick="addToBagFromModal()" class="w-full py-3.5 bg-matte hover:bg-brand text-white text-xs tracking-[0.22em] uppercase transition">
+          Add to Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
+  <div id="bagOverlay" onclick="toggleBag()" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden"></div>
+  <aside id="bagDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-neutral-200 flex items-center justify-between">
+      <h3 class="font-serif text-2xl text-matte">Your Order Bag</h3>
+      <button onclick="toggleBag()" class="p-2 text-neutral-500 hover:text-matte transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="bagItems" class="flex-1 overflow-y-auto p-6 space-y-5">
+      <p class="text-sm text-neutral-400 text-center py-12">Your bag is currently empty.</p>
+    </div>
+
+    <div class="p-6 border-t border-neutral-200 bg-neutral-50">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-xs tracking-widest uppercase text-neutral-500">Estimated Total</span>
+        <span id="bagTotal" class="text-lg font-medium text-matte">R0</span>
+      </div>
+      <button onclick="checkoutWhatsApp()" class="w-full py-3.5 bg-brand hover:bg-brand-dark text-white text-xs tracking-[0.2em] uppercase transition flex items-center justify-center gap-2">
+        Order via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // ==============================
+    // EASY CONFIG
+    // ==============================
+    const WHATSAPP_NUMBER = '27724934452';
+    const EXT = '.jpeg';
+    const FALLBACK_IMG = `images/hero-runway${EXT}`;
+
+    const RUNWAY_SLIDES = [
+      { img: `images/hero-runway${EXT}`, label: 'Runway Finale', title: 'Atelier Showcase' },
+      { img: `images/1${EXT}`, label: 'On The Runway', title: 'Blush Tailored Coat-Dress' },
+      { img: `images/2${EXT}`, label: 'On The Runway', title: 'Monochrome Bell-Sleeve' },
+      { img: `images/3${EXT}`, label: 'On The Runway', title: 'Crimson Ruffle Bow' },
+      { img: `images/4${EXT}`, label: 'On The Runway', title: 'Signature Silhouette' },
+      { img: `images/7${EXT}`, label: 'On The Runway', title: 'Editorial Highlight' },
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Blush Tailored Coat-Dress',
+        category: 'Dresses',
+        price: 1650,
+        desc: 'Structured blush pink wrap-style coat-dress featuring sculpted puff sleeves, a collared neckline, and a layered peplum hem.',
+        image: `images/1${EXT}`,
+      },
+      {
+        id: 2,
+        name: 'Monochrome Bell-Sleeve Dress & Hat',
+        category: 'Dresses',
+        price: 1850,
+        desc: 'Fitted black midi dress finished with geometric print bell sleeves, ruffle hem, and a matching wide-brim statement hat.',
+        image: `images/2${EXT}`,
+      },
+      {
+        id: 3,
+        name: 'Crimson Ruffle Bow Dress',
+        category: 'Dresses',
+        price: 1750,
+        desc: 'Bold off-shoulder midi silhouette with voluminous ruffled neckline and a draped side waist bow sash.',
+        image: `images/3${EXT}`,
+      },
+      {
+        id: 4,
+        name: 'Cream Button-Front Midi Dress',
+        category: 'Dresses',
+        price: 1450,
+        desc: 'Clean neutral tailoring with contrast black straps, cold-shoulder puff sleeves, front buttons, and a matching waist tie.',
+        image: `images/6${EXT}`,
+      },
+      {
+        id: 5,
+        name: 'Emerald Braided-Trim Dress',
+        category: 'Dresses',
+        price: 1350,
+        desc: 'Vibrant sleeveless V-neck shift dress accented with multicolor woven trim and flowing shoulder fringe detail.',
+        image: `images/8${EXT}`,
+      },
+      {
+        id: 6,
+        name: 'Rose Gold Sheer Overlay Piece',
+        category: 'Sets & Jumpsuits',
+        price: 3200,
+        desc: 'Strapless embellished corset bodice flowing into a sheer blush tulle floor-length overlay train.',
+        image: `images/10${EXT}`,
+      },
+      {
+        id: 7,
+        name: 'Gilded Sequin Fringe Piece',
+        category: 'Sets & Jumpsuits',
+        price: 3600,
+        desc: 'Full-length gold sequined mermaid silhouette paired with dramatic beaded shoulder fringe capelet.',
+        image: `images/11${EXT}`,
+      },
+      {
+        id: 8,
+        name: 'Ivory Fringe Runway Jumpsuit',
+        category: 'Sets & Jumpsuits',
+        price: 2400,
+        desc: 'Tailored ivory wide-leg jumpsuit featuring a plunging V-neckline and cascading delicate fringe detailing.',
+        image: `images/12${EXT}`,
+      },
+      {
+        id: 9,
+        name: 'Crimson & Ivory Asymmetrical Piece',
+        category: 'Dresses',
+        price: 2950,
+        desc: 'Sculptural two-tone runway creation with a crisp ivory bodice, bold red ruffled drape, and floral-hemmed open skirt.',
+        image: `images/13${EXT}`,
+      },
+      {
+        id: 10,
+        name: 'Buttercream Floral Cape Set',
+        category: 'Sets & Jumpsuits',
+        price: 2250,
+        desc: 'Elegant two-piece satin ensemble featuring a cropped cape top and sleek column skirt adorned with 3D yellow florals.',
+        image: `images/10${EXT}`,
+      },
+      {
+        id: 11,
+        name: 'Metallic Brocade Jacket & Skirt Set',
+        category: 'Sets & Jumpsuits',
+        price: 1950,
+        desc: 'Modern textured silver brocade zip-up jacket paired with a tailored mini skirt for effortless edge.',
+        image: `images/11${EXT}`,
+      },
+      {
+        id: 12,
+        name: 'Ivory Ruffle Mermaid Dress',
+        category: 'Dresses',
+        price: 3400,
+        desc: 'Sleek spaghetti-strap bodice with dramatic tiered ruffle mermaid flare and a sculpted open back.',
+        image: `images/12${EXT}`,
+      },
+      {
+        id: 13,
+        name: 'Black Corset Beaded Graduation Dress',
+        category: 'Graduation Outfit',
+        price: 2450,
+        desc: 'Custom black graduation dress featuring a twisted sweetheart bodice, sheer corset midriff, off-shoulder drape, and hand-placed beadwork.',
+        image: `images/graduation${EXT}`,
+      },
+      {
+        id: 14,
+        name: 'Bridal & Bridesmaids Ensemble',
+        category: 'Dresses',
+        price: 3800,
+        desc: 'Sculpted off-shoulder white bridal gown with a beaded crown headdress, styled alongside coordinated gold and neutral celebration dresses.',
+        image: `images/14${EXT}`,
+      },
+      {
+        id: 15,
+        name: 'Kente & Matte Black Stage Attire',
+        category: 'Sets & Jumpsuits',
+        price: 2150,
+        desc: 'Tailored black ensemble finished with bold gold, crimson, and royal blue geometric Kente trim for ceremonies and performances.',
+        image: `images/15${EXT}`,
+      },
+      {
+        id: 16,
+        name: 'Shweshwe & Mustard Two-Piece Set',
+        category: 'Sets & Jumpsuits',
+        price: 1950,
+        desc: 'Royal blue patterned Shweshwe pairing accented with mustard-gold collars, ruffles, and wrap detailing.',
+        image: `images/16${EXT}`,
+      },
+    ];
+
+    let currentProduct = null;
+    let bag = [];
+    let runwayIndex = 0;
+    let runwayTimer = null;
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ==============================
+    // MOBILE MENU
+    // ==============================
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileMenuDrawer');
+      const overlay = document.getElementById('mobileMenuOverlay');
+      const isOpen = !drawer.classList.contains('translate-x-full');
+
+      if (isOpen) {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      } else {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    // ==============================
+    // RUNWAY AUTO-SLIDER (1 full-width image at a time, 4s interval)
+    // ==============================
+    function initRunway() {
+      const track = document.getElementById('runwayTrack');
+      const dots = document.getElementById('runwayDots');
+
+      track.innerHTML = RUNWAY_SLIDES.map((s) => `
+        <div class="runway-slide relative snap-start shrink-0 w-full aspect-[3/4] sm:aspect-[16/9] max-h-[82vh] overflow-hidden bg-neutral-900 group">
+          <img src="${s.img}"
+               alt="${s.title}"
+               onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+               class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-6 sm:p-10 max-w-7xl mx-auto">
+            <p class="text-[10px] sm:text-xs tracking-[0.28em] uppercase text-white/75 mb-1">${s.label}</p>
+            <h3 class="font-serif text-3xl sm:text-5xl text-white">${s.title}</h3>
+          </div>
+        </div>
+      `).join('');
+
+      dots.innerHTML = RUNWAY_SLIDES.map((_, i) => `
+        <button onclick="goToRunway(${i})" aria-label="Go to slide ${i + 1}"
+                class="runway-dot h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-7 bg-brand' : 'w-1.5 bg-white/30 hover:bg-white/60'}"></button>
+      `).join('');
+
+      track.addEventListener('pointerdown', pauseRunway);
+      track.addEventListener('pointerup', resumeRunway);
+      track.addEventListener('mouseenter', pauseRunway);
+      track.addEventListener('mouseleave', resumeRunway);
+
+      track.addEventListener('scroll', () => {
+        const w = track.clientWidth || 1;
+        runwayIndex = Math.round(track.scrollLeft / w);
+        updateRunwayDots();
+      }, { passive: true });
+
+      startRunway();
+    }
+
+    function updateRunwayDots() {
+      document.querySelectorAll('.runway-dot').forEach((d, i) => {
+        if (i === runwayIndex) {
+          d.classList.add('w-7', 'bg-brand');
+          d.classList.remove('w-1.5', 'bg-white/30');
+        } else {
+          d.classList.remove('w-7', 'bg-brand');
+          d.classList.add('w-1.5', 'bg-white/30');
+        }
+      });
+    }
+
+    function goToRunway(idx) {
+      const track = document.getElementById('runwayTrack');
+      const slides = track.querySelectorAll('.runway-slide');
+      if (!slides.length) return;
+      runwayIndex = (idx + slides.length) % slides.length;
+      track.scrollTo({
+        left: runwayIndex * track.clientWidth,
+        behavior: 'smooth'
+      });
+      updateRunwayDots();
+    }
+
+    function moveRunway(step) {
+      pauseRunway();
+      goToRunway(runwayIndex + step);
+      resumeRunway();
+    }
+
+    function startRunway() {
+      clearInterval(runwayTimer);
+      runwayTimer = setInterval(() => {
+        goToRunway(runwayIndex + 1);
+      }, 4000);
+    }
+
+    function pauseRunway() {
+      clearInterval(runwayTimer);
+    }
+
+    function resumeRunway() {
+      startRunway();
+    }
+
+    // ==============================
+    // SCROLL REVEAL OBSERVER
+    // ==============================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    function observeReveals() {
+      document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
+        revealObserver.observe(el);
+      });
+    }
+
+    // ==============================
+    // PRODUCTS (single image per card, no multi-view badges, no empty slots)
+    // ==============================
+    function renderProducts(category = 'All') {
+      const grid = document.getElementById('productGrid');
+      const filtered = category === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
+
+      grid.innerHTML = filtered.map((p, idx) => `
+        <article onclick="openProductModal(${p.id})"
+                 class="group cursor-pointer flex flex-col reveal bg-white border border-neutral-200/80 rounded-xl overflow-hidden shadow-xs hover:shadow-md hover:border-brand/40 transition-all duration-300"
+                 style="transition-delay: ${(idx % 3) * 60}ms;">
+          <div class="relative aspect-[3/4] overflow-hidden bg-neutral-100">
+            <img src="${p.image}"
+                 alt="${p.name}"
+                 onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+                 class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 p-3 sm:p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/70 to-transparent">
+              <span class="block text-center py-2 sm:py-2.5 bg-white text-matte text-[10px] sm:text-[11px] tracking-[0.2em] uppercase">View Details</span>
+            </div>
+          </div>
+          <div class="p-3 sm:p-4 flex flex-col flex-1 justify-between">
+            <div>
+              <p class="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-brand/90 mb-1 truncate">${p.category}</p>
+              <h3 class="font-serif text-[15px] sm:text-xl leading-snug text-matte group-hover:text-brand transition line-clamp-2">${p.name}</h3>
+            </div>
+            <div class="mt-2.5 pt-2.5 border-t border-neutral-100 flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-semibold text-neutral-900">R${p.price.toLocaleString()}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      observeReveals();
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-matte', 'text-white', 'border-matte');
+          b.classList.add('border-neutral-300', 'text-neutral-600');
+        });
+        btn.classList.add('bg-matte', 'text-white', 'border-matte');
+        btn.classList.remove('border-neutral-300', 'text-neutral-600');
+        renderProducts(btn.dataset.cat);
+      });
+    });
+
+    function openProductModal(id) {
+      currentProduct = PRODUCTS.find(p => p.id === id);
+      if (!currentProduct) return;
+
+      document.getElementById('modalCat').textContent = currentProduct.category;
+      document.getElementById('modalTitle').textContent = currentProduct.name;
+      document.getElementById('modalPrice').textContent = `R${currentProduct.price.toLocaleString()}`;
+      document.getElementById('modalDesc').textContent = currentProduct.desc;
+      document.getElementById('modalMainImg').src = currentProduct.image;
+      document.getElementById('modalNote').value = '';
+      document.getElementById('modalSize').value = 'Medium (34-36)';
+      toggleCustomFields();
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function toggleCustomFields() {
+      const isCustom = document.getElementById('modalSize').value === 'Custom';
+      const el = document.getElementById('customFields');
+      if (isCustom) {
+        el.classList.remove('hidden');
+        el.classList.add('grid');
+      } else {
+        el.classList.add('hidden');
+        el.classList.remove('grid');
+      }
+    }
+
+    function addToBagFromModal() {
+      const size = document.getElementById('modalSize').value;
+      const note = document.getElementById('modalNote').value.trim();
+      let measurements = '';
+
+      if (size === 'Custom') {
+        const bust = document.getElementById('mBust').value || '-';
+        const waist = document.getElementById('mWaist').value || '-';
+        const hips = document.getElementById('mHips').value || '-';
+        const height = document.getElementById('mHeight').value || '-';
+        measurements = `Bust: ${bust}cm, Waist: ${waist}cm, Hips: ${hips}cm, Height: ${height}cm`;
+      }
+
+      bag.push({
+        ...currentProduct,
+        size,
+        measurements,
+        note,
+        uid: Date.now(),
+      });
+
+      updateBagUI();
+      closeProductModal();
+      toggleBag();
+    }
+
+    function removeFromBag(uid) {
+      bag = bag.filter(item => item.uid !== uid);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      document.getElementById('bagCount').textContent = bag.length;
+      const container = document.getElementById('bagItems');
+      const total = bag.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('bagTotal').textContent = `R${total.toLocaleString()}`;
+
+      if (bag.length === 0) {
+        container.innerHTML = `<p class="text-sm text-neutral-400 text-center py-12">Your bag is currently empty.</p>`;
+        return;
+      }
+
+      container.innerHTML = bag.map(item => `
+        <div class="flex gap-4 pb-5 border-b border-neutral-100">
+          <img src="${item.image}"
+               alt="${item.name}"
+               onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"
+               class="w-20 h-24 object-cover object-top bg-neutral-100" />
+          <div class="flex-1">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-serif text-lg leading-tight text-matte">${item.name}</h4>
+              <button onclick="removeFromBag(${item.uid})" class="text-xs text-neutral-400 hover:text-brand">Remove</button>
+            </div>
+            <p class="text-xs text-neutral-500 mt-1">Size: ${item.size}</p>
+            ${item.measurements ? `<p class="text-[11px] text-neutral-500 mt-0.5">${item.measurements}</p>` : ''}
+            ${item.note ? `<p class="text-[11px] text-brand mt-0.5">Note: ${item.note}</p>` : ''}
+            <p class="text-sm font-medium text-matte mt-2">R${item.price.toLocaleString()}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleBag() {
+      const drawer = document.getElementById('bagDrawer');
+      const overlay = document.getElementById('bagOverlay');
+      const isOpen = !drawer.classList.contains('translate-x-full');
+
+      if (isOpen) {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      } else {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function checkoutWhatsApp() {
+      if (bag.length === 0) return;
+      const lines = ['Hello Dominion Creations! I would like to place a custom order:\n'];
+      let total = 0;
+
+      bag.forEach((item, i) => {
+        total += item.price;
+        lines.push(`${i + 1}. *${item.name}* — R${item.price.toLocaleString()}`);
+        lines.push(`   Size: ${item.size}`);
+        if (item.measurements) lines.push(`   Measurements: ${item.measurements}`);
+        if (item.note) lines.push(`   Note: ${item.note}`);
+      });
+
+      lines.push(`\n*Estimated Total: R${total.toLocaleString()}*`);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank');
+    }
+
+    function openDirectWhatsApp() {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Dominion Creations! I have an inquiry about a custom outfit.')}`;
+      window.open(url, '_blank');
+    }
+
+    initRunway();
+    renderProducts();
+    observeReveals();
+  </script>
+</body>
+</html>
